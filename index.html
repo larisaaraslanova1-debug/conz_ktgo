@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Контрольный тест: Массовая доля и молярная концентрация (СПО, 1 курс)</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --border: #cbd5e1;
+    --primary: #1e3a8a;
+    --primary-hover: #172554;
+    --danger: #b91c1c;
+    --danger-bg: #fef2f2;
+    --warning: #b45309;
+    --warning-bg: #fffbeb;
+    --success: #15803d;
+    --text: #0f172a;
+    --muted: #475569;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  /* Strict Top Status Bar */
+  .top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #0f172a;
+    color: #f8fafc;
+    padding: 10px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-bottom: 3px solid #334155;
+    font-size: 14px;
+  }
+
+  .top-bar-left {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .top-bar-title {
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    font-size: 12px;
+    color: #94a3b8;
+  }
+
+  .top-bar-student {
+    font-weight: 600;
+    font-size: 14.5px;
+  }
+
+  .top-bar-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .btn-calc-toggle {
+    background: #0284c7;
+    color: #ffffff;
+    border: 1px solid #38bdf8;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-calc-toggle:hover {
+    background: #0369a1;
+  }
+
+  .badge-violations {
+    background: #1e293b;
+    border: 1px solid #475569;
+    padding: 6px 10px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 13px;
+  }
+
+  .badge-violations.warn {
+    background: #7f1d1d;
+    border-color: #ef4444;
+    color: #fecaca;
+  }
+
+  .timer-box {
+    background: #1e293b;
+    border: 1px solid #475569;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 17px;
+    font-weight: 700;
+    color: #38bdf8;
+    min-width: 82px;
+    text-align: center;
+  }
+
+  .timer-box.critical {
+    background: #7f1d1d;
+    border-color: #ef4444;
+    color: #ffffff;
+    animation: pulse 1s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.65; }
+  }
+
+  /* Floating Embedded Calculator */
+  .calc-widget {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 270px;
+    background: #1e293b;
+    border: 2px solid #475569;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    z-index: 500;
+    overflow: hidden;
+  }
+
+  .calc-header {
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 8px 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #334155;
+  }
+
+  .calc-close {
+    background: none;
+    border: none;
+    color: #94a3b8;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 4px;
+  }
+
+  .calc-close:hover {
+    color: #ffffff;
+  }
+
+  .calc-screen-wrap {
+    background: #0f172a;
+    padding: 10px 12px;
+    text-align: right;
+  }
+
+  .calc-history {
+    font-size: 12px;
+    color: #94a3b8;
+    min-height: 16px;
+    font-family: "Courier New", Courier, monospace;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .calc-display {
+    font-size: 24px;
+    font-weight: 700;
+    color: #f8fafc;
+    font-family: "Courier New", Courier, monospace;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .calc-keys {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: #334155;
+  }
+
+  .calc-key {
+    background: #1e293b;
+    color: #f8fafc;
+    border: none;
+    padding: 13px 0;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.1s;
+  }
+
+  .calc-key:hover {
+    background: #334155;
+  }
+
+  .calc-key:active {
+    background: #475569;
+  }
+
+  .calc-key.op {
+    background: #0f172a;
+    color: #38bdf8;
+  }
+
+  .calc-key.op:hover {
+    background: #1e293b;
+  }
+
+  .calc-key.eq {
+    background: #1d4ed8;
+    color: #ffffff;
+    grid-column: span 2;
+  }
+
+  .calc-key.eq:hover {
+    background: #1e40af;
+  }
+
+  .calc-key.clr {
+    background: #7f1d1d;
+    color: #fecaca;
+  }
+
+  .calc-key.clr:hover {
+    background: #991b1b;
+  }
+
+  .container {
+    max-width: 820px;
+    margin: 24px auto;
+    padding: 0 16px 80px 16px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 26px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    margin-bottom: 20px;
+  }
+
+  h1 {
+    margin: 0 0 8px 0;
+    font-size: 22px;
+    color: var(--text);
+    border-bottom: 2px solid var(--primary);
+    padding-bottom: 10px;
+  }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+
+  .rules-box {
+    background: var(--danger-bg);
+    border: 1px solid #fca5a5;
+    border-left: 4px solid var(--danger);
+    padding: 14px 16px;
+    border-radius: 4px;
+    margin-bottom: 22px;
+    font-size: 13.5px;
+    color: #7f1d1d;
+  }
+
+  .rules-box strong {
+    display: block;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    font-size: 12.5px;
+    letter-spacing: 0.4px;
+  }
+
+  .rules-box ul {
+    margin: 0;
+    padding-left: 18px;
+  }
+
+  .rules-box li {
+    margin-bottom: 4px;
+  }
+
+  .form-group {
+    margin-bottom: 16px;
+  }
+
+  label {
+    display: block;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 6px;
+  }
+
+  input[type="text"], select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-size: 15px;
+    background: #fff;
+    color: var(--text);
+    -webkit-user-select: text;
+    user-select: text;
+  }
+
+  input[type="text"]:focus, select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(30, 58, 138, 0.15);
+  }
+
+  .btn {
+    display: inline-block;
+    background: var(--primary);
+    color: #ffffff;
+    border: none;
+    padding: 12px 24px;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 4px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    width: 100%;
+  }
+
+  .btn:hover {
+    background: var(--primary-hover);
+  }
+
+  .btn-danger {
+    background: var(--danger);
+  }
+
+  .btn-danger:hover {
+    background: #991b1b;
+  }
+
+  /* Question styling */
+  .q-block {
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 18px 20px;
+    margin-bottom: 18px;
+    background: #ffffff;
+  }
+
+  .q-header {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--primary);
+    margin-bottom: 6px;
+    letter-spacing: 0.4px;
+  }
+
+  .q-text {
+    font-size: 15.5px;
+    font-weight: 500;
+    margin-bottom: 14px;
+    color: var(--text);
+  }
+
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .option-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: background 0.12s, border-color 0.12s;
+  }
+
+  .option-item:hover {
+    background: #f8fafc;
+    border-color: #94a3b8;
+  }
+
+  .option-item input[type="radio"] {
+    accent-color: var(--primary);
+    width: 17px;
+    height: 17px;
+    margin: 0;
+    cursor: pointer;
+  }
+
+  .option-item.selected {
+    background: #eff6ff;
+    border-color: var(--primary);
+    font-weight: 600;
+  }
+
+  /* Anti-cheat Modal Overlay */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.92);
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .overlay.active {
+    display: flex;
+  }
+
+  .modal-box {
+    background: #ffffff;
+    border: 2px solid var(--danger);
+    border-radius: 6px;
+    max-width: 480px;
+    width: 100%;
+    padding: 26px;
+    text-align: center;
+  }
+
+  .modal-box h2 {
+    margin: 0 0 10px 0;
+    color: var(--danger);
+    font-size: 20px;
+    text-transform: uppercase;
+  }
+
+  .modal-box p {
+    margin: 0 0 18px 0;
+    font-size: 14.5px;
+    color: var(--text);
+  }
+
+  /* Result screen */
+  .result-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 18px 0;
+  }
+
+  .stat-cell {
+    border: 1px solid var(--border);
+    padding: 12px 14px;
+    border-radius: 4px;
+    background: #f8fafc;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  .stat-value {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+    margin-top: 2px;
+  }
+
+  .grade-banner {
+    padding: 16px;
+    border-radius: 5px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 18px;
+    border: 1px solid var(--border);
+  }
+
+  .grade-5 { background: #dcfce7; color: #14532d; border-color: #86efac; }
+  .grade-4 { background: #dbeafe; color: #1e3a8a; border-color: #93c5fd; }
+  .grade-3 { background: #fef3c7; color: #78350f; border-color: #fcd34d; }
+  .grade-2 { background: #fee2e2; color: #7f1d1d; border-color: #fca5a5; }
+
+  .log-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-top: 12px;
+  }
+
+  .log-table th, .log-table td {
+    border: 1px solid var(--border);
+    padding: 8px 10px;
+    text-align: left;
+  }
+
+  .log-table th {
+    background: #f1f5f9;
+    font-weight: 600;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  .helper-ref {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    padding: 10px 14px;
+    border-radius: 4px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 18px;
+  }
+</style>
+</head>
+<body>
+
+<div class="top-bar hidden" id="topBar">
+  <div class="top-bar-left">
+    <span class="top-bar-title">Химия • СПО 1 курс • Контроль знаний</span>
+    <span class="top-bar-student" id="headerStudentInfo">—</span>
+  </div>
+  <div class="top-bar-right">
+    <button type="button" class="btn-calc-toggle" id="toggleCalcBtn">Калькулятор</button>
+    <div class="badge-violations" id="violationBadge">Нарушения: 0 / 2</div>
+    <div class="timer-box" id="timerDisplay">30:00</div>
+  </div>
+</div>
+
+<!-- FLOATING BUILT-IN CALCULATOR -->
+<div class="calc-widget hidden" id="calcWidget">
+  <div class="calc-header">
+    <span>Калькулятор (встроенный)</span>
+    <button type="button" class="calc-close" id="closeCalcBtn" title="Скрыть">&times;</button>
+  </div>
+  <div class="calc-screen-wrap">
+    <div class="calc-history" id="calcHistory"></div>
+    <div class="calc-display" id="calcDisplay">0</div>
+  </div>
+  <div class="calc-keys">
+    <button type="button" class="calc-key clr" data-act="clear">C</button>
+    <button type="button" class="calc-key op" data-act="back">&#9003;</button>
+    <button type="button" class="calc-key op" data-val="/">÷</button>
+    <button type="button" class="calc-key op" data-val="*">×</button>
+
+    <button type="button" class="calc-key" data-val="7">7</button>
+    <button type="button" class="calc-key" data-val="8">8</button>
+    <button type="button" class="calc-key" data-val="9">9</button>
+    <button type="button" class="calc-key op" data-val="-">−</button>
+
+    <button type="button" class="calc-key" data-val="4">4</button>
+    <button type="button" class="calc-key" data-val="5">5</button>
+    <button type="button" class="calc-key" data-val="6">6</button>
+    <button type="button" class="calc-key op" data-val="+">+</button>
+
+    <button type="button" class="calc-key" data-val="1">1</button>
+    <button type="button" class="calc-key" data-val="2">2</button>
+    <button type="button" class="calc-key" data-val="3">3</button>
+    <button type="button" class="calc-key" data-val=".">,</button>
+
+    <button type="button" class="calc-key" data-val="0" style="grid-column: span 2;">0</button>
+    <button type="button" class="calc-key eq" data-act="eval">=</button>
+  </div>
+</div>
+
+<div class="container">
+  <!-- START SCREEN -->
+  <div class="card" id="startScreen">
+    <h1>Контрольный тест: Растворы и концентрация</h1>
+    <div class="subtitle">Дисциплина: Химия (1 курс СПО на базе 9 классов) • 25 вариантов • 10 заданий</div>
+
+    <div class="rules-box">
+      <strong>Внимание! Включён строгий режим контроля (Анти-чит):</strong>
+      <ul>
+        <li>На выполнение 10 заданий отводится строго <strong>30 минут</strong>. По истечении времени тест завершится автоматически.</li>
+        <li>Для вычислений используйте <strong>встроенный калькулятор</strong> (кнопка в верхней панели).</li>
+        <li><strong>Запрещено</strong> сворачивать браузер, переключаться на другие вкладки, открывать системный калькулятор поверх окна или вызывать контекстное меню.</li>
+        <li>При <strong>1-м нарушении</strong> (потере фокуса окна) фиксируется предупреждение. При <strong>2-м нарушении</strong> тест немедленно блокируется и завершается с текущей оценкой.</li>
+        <li>Повторное прохождение теста на данном устройстве заблокировано после запуска.</li>
+      </ul>
+    </div>
+
+    <div class="form-group">
+      <label for="studentName">Фамилия и Имя студента *</label>
+      <input type="text" id="studentName" placeholder="Например: Иванов Иван" autocomplete="off">
+    </div>
+
+    <div class="form-group">
+      <label for="studentGroup">Учебная группа *</label>
+      <input type="text" id="studentGroup" placeholder="Например: ТП-11" autocomplete="off">
+    </div>
+
+    <div class="form-group">
+      <label for="variantSelect">Номер варианта (1 – 25) *</label>
+      <select id="variantSelect">
+        <option value="">— Выберите вариант, назначенный преподавателем —</option>
+      </select>
+    </div>
+
+    <button class="btn" id="startBtn">Начать тестирование</button>
+  </div>
+
+  <!-- LOCKED SCREEN (IF ALREADY TAKEN) -->
+  <div class="card hidden" id="lockedScreen">
+    <h1>Доступ к тесту заблокирован</h1>
+    <p class="subtitle">На этом устройстве попытка прохождения контрольного теста уже была использована.</p>
+    <div id="savedResultContainer"></div>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div id="quizScreen" class="hidden">
+    <div class="helper-ref">
+      <strong>Справочные атомные массы:</strong> H = 1; C = 12; N = 14; O = 16; Na = 23; S = 32; Cl = 35,5; K = 39; Ca = 40.
+    </div>
+    <div id="questionsContainer"></div>
+    <div class="card">
+      <button class="btn" id="submitBtn">Завершить тест и отправить результат</button>
+    </div>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div class="card hidden" id="resultScreen">
+    <h1>Протокол результатов тестирования</h1>
+    <div class="subtitle" id="resultTimestamp"></div>
+
+    <div class="grade-banner" id="gradeBanner">Оценка: —</div>
+
+    <div class="result-grid">
+      <div class="stat-cell">
+        <div class="stat-label">Студент</div>
+        <div class="stat-value" id="resName">—</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-label">Группа / Вариант</div>
+        <div class="stat-value" id="resGroupVar">—</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-label">Правильных ответов</div>
+        <div class="stat-value" id="resScore">—</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-label">Затраченное время</div>
+        <div class="stat-value" id="resTime">—</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-label">Статус завершения</div>
+        <div class="stat-value" id="resStatus">—</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-label">Нарушения фокуса</div>
+        <div class="stat-value" id="resViolations">—</div>
+      </div>
+    </div>
+
+    <div id="violationLogSection" class="hidden">
+      <strong>Журнал зафиксированных нарушений:</strong>
+      <table class="log-table">
+        <thead>
+          <tr>
+            <th>№</th>
+            <th>Время</th>
+            <th>Событие</th>
+          </tr>
+        </thead>
+        <tbody id="violationLogBody"></tbody>
+      </table>
+    </div>
+
+    <p style="margin-top: 20px; font-size: 13.5px; color: var(--muted);">
+      Покажите этот экран преподавателю для выставления оценки в журнал. Обновление страницы не сбросит результат.
+    </p>
+  </div>
+</div>
+
+<!-- WARNING MODAL -->
+<div class="overlay" id="warningModal">
+  <div class="modal-box">
+    <h2>Зафиксировано нарушение!</h2>
+    <p id="warningText">Вы покинули окно тестирования или свернули браузер. Это первое и последнее предупреждение. При повторном выходе тест будет принудительно завершён.</p>
+    <button class="btn btn-danger" id="ackWarningBtn">Вернуться к тесту</button>
+  </div>
+</div>
+
+<script>
+(function() {
+  const VARIANTS_DATA = {"1": [{"q": "Для приготовления посолочного рассола в 184 г воды растворили 16 г поваренной соли (NaCl). Вычислите массовую долю соли в полученном растворе.", "options": ["10,0 %", "6,4 %", "8,0 %", "0,8 %"], "correct": 2}, {"q": "Какая масса сухой кальцинированной соды (Na₂CO₃) потребуется технологу для приготовления 400 г раствора с массовой долей 8%?", "options": ["26 г", "32 г", "40 г", "3 г"], "correct": 1}, {"q": "Рассчитайте массу воды, необходимую для приготовления 1200 г 16%-ного маринада.", "options": ["1512 г", "1008 г", "1210 г", "806 г"], "correct": 1}, {"q": "К 200 г 20%-ного раствора хлорида кальция добавили воду и получили 10%-ный раствор. Какую массу воды добавили?", "options": ["200 г", "160 г", "2000 г", "240 г"], "correct": 0}, {"q": "Смешали 200 г 10%-ного и 300 г 20%-ного растворов соли. Чему равна массовая доля соли в полученном растворе?", "options": ["16,0 %", "20,0 %", "1,6 %", "12,8 %"], "correct": 0}, {"q": "В 250 мл водного раствора содержится 0,5 моль хлорида кальция (CaCl₂). Определите молярную концентрацию раствора.", "options": ["3,00 моль/л", "1,00 моль/л", "2,50 моль/л", "2,00 моль/л"], "correct": 3}, {"q": "Навеску хлорида натрия (NaCl) массой 2,34 г растворили в воде и довели объём раствора до 200 мл. Найдите молярную концентрацию раствора (M(NaCl) = 58,5 г/моль).", "options": ["0,30 моль/л", "0,40 моль/л", "2,00 моль/л", "0,20 моль/л"], "correct": 3}, {"q": "Какая масса гидроксида натрия (NaOH) потребуется лаборанту для приготовления 200 мл раствора с молярной концентрацией 0,25 моль/л (M(NaOH) = 40 г/моль)?", "options": ["1,00 г", "2,00 г", "1,50 г", "2,50 г"], "correct": 1}, {"q": "В каком объёме (в мл) 0,2 М раствора хлорида натрия (NaCl) содержится 23,4 г растворённого вещества (M(NaCl) = 58,5 г/моль)?", "options": ["4000 мл", "2400 мл", "200 мл", "2000 мл"], "correct": 3}, {"q": "Вычислите молярную концентрацию 10%-ного раствора хлорида натрия (NaCl) плотностью 1,07 г/мл (M(NaCl) = 58,5 г/моль).", "options": ["18,29 моль/л", "2,74 моль/л", "0,18 моль/л", "1,83 моль/л"], "correct": 3}], "2": [{"q": "Для приготовления посолочного рассола в 255 г воды растворили 45 г поваренной соли (NaCl). Вычислите массовую долю соли в полученном растворе.", "options": ["15,0 %", "7,5 %", "22,5 %", "30,0 %"], "correct": 0}, {"q": "Какая масса сухой кальцинированной соды (Na₂CO₃) потребуется технологу для приготовления 1500 г раствора с массовой долей 12%?", "options": ["216 г", "270 г", "180 г", "360 г"], "correct": 2}, {"q": "Рассчитайте массу воды, необходимую для приготовления 400 г 10%-ного маринада.", "options": ["288 г", "360 г", "180 г", "432 г"], "correct": 1}, {"q": "К 400 г 18%-ного раствора хлорида кальция добавили воду и получили 9%-ный раствор. Какую массу воды добавили?", "options": ["400 г", "600 г", "500 г", "800 г"], "correct": 0}, {"q": "Смешали 200 г 10%-ного и 300 г 20%-ного растворов соли. Чему равна массовая доля соли в полученном растворе?", "options": ["24,0 %", "32,0 %", "16,0 %", "19,2 %"], "correct": 2}, {"q": "В 2000 мл водного раствора содержится 0,3 моль глюкозы (C₆H₁₂O₆). Определите молярную концентрацию раствора.", "options": ["0,30 моль/л", "0,07 моль/л", "1,50 моль/л", "0,15 моль/л"], "correct": 3}, {"q": "Навеску карбоната натрия (Na₂CO₃) массой 42,4 г растворили в воде и довели объём раствора до 200 мл. Найдите молярную концентрацию раствора (M(Na₂CO₃) = 106 г/моль).", "options": ["2,40 моль/л", "2,00 моль/л", "4,00 моль/л", "20,00 моль/л"], "correct": 1}, {"q": "Какая масса гидроксида натрия (NaOH) потребуется лаборанту для приготовления 200 мл раствора с молярной концентрацией 0,4 моль/л (M(NaOH) = 40 г/моль)?", "options": ["3,84 г", "4,00 г", "3,20 г", "32,00 г"], "correct": 2}, {"q": "В каком объёме (в мл) 1,0 М раствора карбоната натрия (Na₂CO₃) содержится 53,0 г растворённого вещества (M(Na₂CO₃) = 106 г/моль)?", "options": ["1000 мл", "400 мл", "625 мл", "500 мл"], "correct": 3}, {"q": "Вычислите молярную концентрацию 10%-ного раствора хлорида натрия (NaCl) плотностью 1,07 г/мл (M(NaCl) = 58,5 г/моль).", "options": ["2,74 моль/л", "1,83 моль/л", "1,46 моль/л", "3,66 моль/л"], "correct": 1}], "3": [{"q": "Для приготовления посолочного рассола в 255 г воды растворили 45 г поваренной соли (NaCl). Вычислите массовую долю соли в полученном растворе.", "options": ["22,5 %", "1,5 %", "15,0 %", "12,0 %"], "correct": 2}, {"q": "Какая масса сухой кальцинированной соды (Na₂CO₃) потребуется технологу для приготовления 1500 г раствора с массовой долей 8%?", "options": ["120 г", "12 г", "144 г", "1200 г"], "correct": 0}, {"q": "Рассчитайте массу воды, необходимую для приготовления 1200 г 10%-ного маринада.", "options": ["1296 г", "1080 г", "810 г", "10800 г"], "correct": 1}, {"q": "К 300 г 20%-ного раствора хлорида кальция добавили воду и получили 12%-ный раствор. Какую массу воды добавили?", "options": ["160 г", "300 г", "2000 г", "200 г"], "correct": 3}, {"q": "Смешали 240 г 15%-ного и 160 г 5%-ного растворов соли. Чему равна массовая доля соли в полученном растворе?", "options": ["16,5 %", "13,2 %", "11,0 %", "8,2 %"], "correct": 2}, {"q": "В 500 мл водного раствора содержится 0,4 моль серной кислоты (H₂SO₄). Определите молярную концентрацию раствора.", "options": ["0,80 моль/л", "1,60 моль/л", "0,96 моль/л", "0,40 моль/л"], "correct": 0}, {"q": "Навеску хлорида натрия (NaCl) массой 2,93 г растворили в воде и довели объём раствора до 500 мл. Найдите молярную концентрацию раствора (M(NaCl) = 58,5 г/моль).", "options": ["1,00 моль/л", "0,05 моль/л", "0,10 моль/л", "0,12 моль/л"], "correct": 2}, {"q": "Какая масса серной кислоты (H₂SO₄) потребуется лаборанту для приготовления 250 мл раствора с молярной концентрацией 0,1 моль/л (M(H₂SO₄) = 98 г/моль)?", "options": ["2,94 г", "2,45 г", "1,96 г", "4,90 г"], "correct": 1}, {"q": "В каком объёме (в мл) 0,2 М раствора хлорида кальция (CaCl₂) содержится 8,88 г растворённого вещества (M(CaCl₂) = 111 г/моль)?", "options": ["500 мл", "200 мл", "600 мл", "400 мл"], "correct": 3}, {"q": "Вычислите молярную концентрацию 16%-ного раствора гидроксида натрия (NaOH) плотностью 1,18 г/мл (M(NaOH) = 40 г/моль).", "options": ["47,20 моль/л", "4,72 моль/л", "9,44 моль/л", "3,78 моль/л"], "correct": 1}], "4": [{"q": "Для приготовления посолочного рассола в 215 г воды растворили 35 г поваренной соли (NaCl). Вычислите массовую долю соли в полученном растворе.", "options": ["14,0 %", "28,0 %", "17,5 %", "16,8 %"], "correct": 0}, {"q": "Какая масса сухой кальцинированной соды (Na₂CO₃) потребуется технологу для приготовления 2000 г раствора с массовой долей 20%?", "options": ["600 г", "800 г", "400 г", "40 г"], "correct": 2}, {"q": "Рассчитайте массу воды, необходимую для приготовления 1000 г 16%-ного маринада.", "options": ["420 г", "840 г", "672 г", "8400 г"], "correct": 1}, {"q": "К 150 г 20%-ного раствора хлорида кальция добавили воду и получили 5%-ный раствор. Какую массу воды добавили?", "options": ["225 г", "675 г", "450 г", "45 г"], "correct": 2}, {"q": "Смешали 120 г 20%-ного и 180 г 5%-ного растворов соли. Чему равна массовая доля соли в полученном растворе?", "options": ["1,1 %", "16,5 %", "5,5 %", "11,0 %"], "correct": 3}, {"q": "В 2000 мл водного раствора содержится 1,2 моль нитрата калия (KNO₃). Определите молярную концентрацию раствора.", "options": ["0,90 моль/л", "0,60 моль/л", "0,48 моль/л", "0,45 моль/л"], "correct": 1}, {"q": "Навеску хлорида кальция (CaCl₂) массой 44,4 г растворили в воде и довели объём раствора до 2000 мл. Найдите молярную концентрацию раствора (M(CaCl₂) = 111 г/моль).", "options": ["0,24 моль/л", "0,20 моль/л", "0,15 моль/л", "0,30 моль/л"], "correct": 1}, {"q": "Какая масса гидроксида натрия (NaOH) потребуется лаборанту для приготовления 100 мл раствора с молярной концентрацией 0,1 моль/л (M(NaOH) = 40 г/моль)?", "options": ["0,30 г", "0,32 г", "0,50 г", "0,40 г"], "correct": 3}, {"q": "В каком объёме (в мл) 0,25 М раствора гидроксида натрия (NaOH) содержится 15,0 г растворённого вещества (M(NaOH) = 40 г/моль)?", "options": ["1875 мл", "1500 мл", "1200 мл", "15000 мл"], "correct": 1}, {"q": "Вычислите молярную концентрацию 20%-ного раствора соляной кислоты (HCl) плотностью 1,1 г/мл (M(HCl) = 36,5 г/моль).", "options": ["4,52 моль/л", "4,82 моль/л", "3,01 моль/л", "6,03 моль/л"], "correct": 3}], "5": [{"q": "Для приготовления посолочного рассола в 200 г воды растворили 50 г поваренной соли (NaCl). Вычислите массовую долю соли в полученном растворе.", "options": ["20,0 %", "25,0 %", "10,0 %", "16,0 %"], "correct": 0}, {"q": "Какая масса сухой кальцинированной соды (Na₂CO₃) потребуется технологу для приготовления 400 г раствора с массовой долей 10%?", "options": ["40 г", "50 г", "4 г", "60 г"], "correct": 0}, {"q": "Рассчитайте массу воды, необходимую для приготовления 400 г 20%-ного маринада.", "options": ["240 г", "400 г", "3200 г", "320 г"], "correct": 3}, {"q": "К 500 г 24%-ного раствора хлорида кальция добавили воду и получили 15%-ный раствор. Какую массу воды добавили?", "options": ["3000 г", "225 г", "600 г", "300 г"], "correct": 3}, {"q": "Смешали 120 г 20%-ного и 180 г 5%-ного растворов соли. Чему равна массовая доля соли в полученном растворе?", "options": ["22,0 %", "11,0 %", "110,0 %", "8,8 %"], "correct": 1}, {"q": "В 1000 мл водного раствора содержится 0,2 моль глюкозы (C₆H₁₂O₆). Определите молярную концентрацию раствора.", "options": ["0,40 моль/л", "0,16 моль/л", "0,24 моль/л", "0,20 моль/л"], "correct": 3}, {"q": "Навеску гидроксида калия (KOH) массой 14,0 г растворили в воде и довели объём раствора до 500 мл. Найдите молярную концентрацию раствора (M(KOH) = 56 г/моль).", "options": ["0,75 моль/л", "0,50 моль/л", "5,00 моль/л", "0,62 моль/л"], "correct": 1}, {"q": "Какая масса хлорида натрия (NaCl) потребуется лаборанту для приготовления 200 мл раствора с молярной концентрацией 0,2 моль/л (M(NaCl) = 58,5 г/моль)?", "options": ["0,23 г", "1,87 г", "4,68 г", "2,34 г"], "correct": 3}, {"q": "В каком объёме (в мл) 0,25 М раствора гидроксида калия (KOH) содержится 11,2 г растворённого вещества (M(KOH) = 56 г/моль)?", "options": ["8000 мл", "1200 мл", "960 мл", "800 мл"], "correct": 3}, {"q": "Вычислите молярную концентрацию 20%-ного раствора соляной кислоты (HCl) плотностью 1,1 г/мл (M(HCl) = 36,5 г/моль).", "options": ["0,60 моль/л", "60,27 моль/л", "6,03 моль/л", "7,23 моль/л"], "correct": 2}], "6": [{"q": "Для приготовления посолочного рассола в 255 г воды растворили 45 г поваренной соли (NaCl). Вычислите массовую долю соли в полученном растворе.", "options": ["11,2 %", "18,8 %", "30,0 %", "15,0 %"], "correct": 3}, {"q": "Какая масса сухой кальцинированной соды (Na₂CO₃) потребуется технологу для приготовления 800 г раствора с массовой долей 6%?", "options": ["60 г", "48 г", "24 г", "36 г"], "correct": 1}, {"q": "Рассчитайте массу воды, необходимую для приготовления 800 г 25%-ного маринада.", "options": ["600 г", "450 г", "480 г", "300 г"], "correct": 0}, {"q": "К 500 г 12%-ного раствора хлорида кальция добавили воду и получили 6%-ный раствор. Какую массу воды добавили?", "options": ["500 г", "375 г", "250 г", "750 г"], "correct": 0}, {"q": "Смешали 120 г 20%-ного и 180 г 5%-ного растворов соли. Чему равна массовая доля соли в полученном растворе?", "options": ["11,0 %", "5,5 %", "8,2 %", "13,8 %"], "correct": 0}, {"q": "В 500 мл водного раствора содержится 0,3 моль серной кислоты (H₂SO₄). Определите молярную концентрацию раствора.", "options": ["0,30 моль/л", "0,45 моль/л", "0,60 моль/л", "6,00 моль/л"], "correct": 2}, {"q": "Навеску гидроксида калия (KOH) массой 3,5 г растворили в воде и довели объём раствора до 250 мл. Найдите молярную концентрацию раствора (M(KOH) = 56 г/моль).", "options": ["0,03 моль/л", "0,30 моль/л", "0,20 моль/л", "0,25 моль/л"], "correct": 3}, {"q": "Какая масса хлорида натрия (NaCl) потребуется лаборанту для приготовления 200 мл раствора с молярной концентрацией 2,0 моль/л (M(NaCl) = 58,5 г/моль)?", "options": ["18,72 г", "23,40 г", "234,00 г", "2,34 г"], "correct": 1}, {"q": "В каком объёме (в мл) 0,5 М раствора серной кислоты (H₂SO₄) содержится 73,5 г растворённого вещества (M(H₂SO₄) = 98 г/моль)?", "options": ["1125 мл", "1200 мл", "2250 мл", "1500 мл"], "correct": 3}, {"q": "Вычислите молярную концентрацию 10%-ного раствора соляной кислоты (HCl) плотностью 1,05 г/мл (M(HCl) = 36,5 г/моль).", "options": ["2,30 моль/л", "2,88 моль/л", "2,16 моль/л", "3,60 моль/л"], "correct": 1}], "7": [{"q": "Для приготовления посолочного рассола в 170 г воды растворили 30 г поваренной соли (NaCl). Вычислите массовую долю соли в полученном растворе.", "options": ["18,8 %", "7,5 %", "22,5 %", "15,0 %"], "correct": 3}, {"q": "Какая масса сухой кальцинированной соды (Na₂CO₃) потребуется технологу для приготовления 1500 г раствора с массовой долей 15%?", "options": ["338 г", "281 г", "225 г", "270 г"], "correct": 2}, {"q": "Рассчитайте массу воды, необходимую для приготовления 500 г 12%-ного маринада.", "options": ["528 г", "440 г", "352 г", "4400 г"], "correct": 1}, {"q": "К 250 г 16%-ного раствора хлорида кальция добавили воду и получили 8%-ный раствор. Какую массу воды добавили?", "options": ["300 г", "375 г", "2500 г", "250 г"], "correct": 3}, {"q": "Смешали 150 г 20%-ного и 250 г 12%-ного растворов соли. Чему равна массовая доля соли в полученном растворе?", "options": ["22,5 %", "150,0 %", "12,0 %", "15,0 %"], "correct": 3}, {"q": "В 1000 мл водного раствора содержится 0,4 моль карбоната натрия (Na₂CO₃). Определите молярную концентрацию раствора.", "options": ["0,50 моль/л", "0,40 моль/л", "0,48 моль/л", "0,30 моль/л"], "correct": 1}, {"q": "Навеску хлорида кальция (CaCl₂) массой 222,0 г растворили в воде и довели объём раствора до 2000 мл. Найдите молярную концентрацию раствора (M(CaCl₂) = 111 г/моль).", "options": ["1,00 моль/л", "1,20 моль/л", "0,80 моль/л", "1,25 моль/л"], "correct": 0}, {"q": "Какая масса хлорида кальция (CaCl₂) потребуется лаборанту для приготовления 500 мл раствора с молярной концентрацией 2,0 моль/л (M(CaCl₂) = 111 г/моль)?", "options": ["88,80 г", "55,50 г", "111,00 г", "1110,00 г"], "correct": 2}, {"q": "В каком объёме (в мл) 1,0 М раствора хлорида кальция (CaCl₂) содержится 44,4 г растворённого вещества (M(CaCl₂) = 111 г/моль)?", "options": ["320 мл", "4000 мл", "300 мл", "400 мл"], "correct": 3}, {"q": "Вычислите молярную концентрацию 10%-ного раствора хлорида натрия (NaCl) плотностью 1,07 г/мл (M(NaCl) = 58,5 г/моль).", "options": ["18,29 моль/л", "2,74 моль/л", "1,46 моль/л", "1,83 моль/л"], "correct": 3}], "8": [{"q": "Для приготовления посолочного рассола в 135 г воды растворили 15 г поваренной соли (NaCl). Вычислите массовую долю соли в полученном растворе.", "options": ["7,5 %", "12,0 %", "10,0 %", "12,5 %"], "correct": 2}, {"q": "Какая масса сухой кальцинированной соды (Na₂CO₃) потребуется технологу для приготовления 1200 г раствора с массовой долей 15%?", "options": ["1800 г", "225 г", "360 г", "180 г"], "correct": 3}, {"q": "Рассчитайте массу воды, необходимую для приготовления 2500 г 15%-ного маринада.", "options": ["1062 г", "2125 г", "2656 г", "4250 г"], "correct": 1}, {"q": "К 600 г 15%-ного раствора хлорида кальция добавили воду и получили 10%-ный раствор. Какую массу воды добавили?", "options": ["3000 г", "450 г", "300 г", "225 г"], "correct": 2}, {"q": "Смешали 400 г 15%-ного и 100 г 30%-ного растворов соли. Чему равна массовая доля соли в полученном растворе?", "options": ["1,8 %", "9,0 %", "18,0 %", "180,0 %"], "correct": 2}, {"q": "В 1000 мл водного раствора содержится 0,5 моль гидроксида натрия (NaOH). Определите молярную концентрацию раствора.", "options": ["0,50 моль/л", "1,00 моль/л", "0,62 моль/л", "0,25 моль/л"], "correct": 0}, {"q": "Навеску серной кислоты (H₂SO₄) массой 9,8 г растворили в воде и довели объём раствора до 200 мл. Найдите молярную концентрацию раствора (M(H₂SO₄) = 98 г/моль).", "options": ["0,75 моль/л", "1,00 моль/л", "0,50 моль/л", "5,00 моль/л"], "correct": 2}, {"q": "Какая масса хлорида кальция (CaCl₂) потребуется лаборанту для приготовления 250 мл раствора с молярной концентрацией 0,1 моль/л (M(CaCl₂) = 111 г/моль)?", "options": ["0,28 г", "2,78 г", "5,55 г", "2,08 г"], "correct": 1}, {"q": "В каком объёме (в мл) 0,2 М раствора гидроксида натрия (NaOH) содержится 4,0 г растворённого вещества (M(NaOH) = 40 г/моль)?", "options": ["500 мл", "400 мл", "600 мл", "1000 мл"], "correct": 0}, {"q": "Вычислите молярную концентрацию 16%-ного раствора гидроксида натрия (NaOH) плотностью 1,18 г/мл (M(NaOH) = 40 г/моль).", "options": ["4,72 моль/л", "2,36 моль/л", "3,78 моль/л", "0,47 моль/л"], "correct": 0}], "9": [{"q": "Для приготовления посолочного рассола в 176 г воды растворили 24 г поваренной соли (NaCl). Вычислите массовую долю соли в полученном растворе.", "options": ["6,0 %", "24,0 %", "9,0 %", "12,0 %"], "correct": 3}, {"q": "Какая масса сухой кальцинированной соды (Na₂CO₃) потребуется технологу для приготовления 250 г раствора с массовой долей 16%?", "options": ["30 г", "4 г", "20 г", "40 г"], "correct": 3}, {"q": "Рассчитайте массу воды, необходимую для приготовления 600 г 20%-ного маринада.", "options": ["480 г", "48 г", "360 г", "576 г"], "correct": 0}, {"q": "К 250 г 16%-ного раствора хлорида кальция добавили воду и получили 8%-ный раствор. Какую массу воды добавили?", "options": ["500 г", "250 г", "125 г", "2500 г"], "correct": 1}, {"q": "Смешали 250 г 8%-ного и 250 г 16%-ного растворов соли. Чему равна массовая доля соли в полученном растворе?", "options": ["18,0 %", "14,4 %", "9,6 %", "12,0 %"], "correct": 3}, {"q": "В 2000 мл водного раствора содержится 0,25 моль гидроксида калия (KOH). Определите молярную концентрацию раствора.", "options": ["0,01 моль/л", "0,12 моль/л", "1,25 моль/л", "0,06 моль/л"], "correct": 1}, {"q": "Навеску гидроксида натрия (NaOH) массой 80,0 г растворили в воде и довели объём раствора до 1000 мл. Найдите молярную концентрацию раствора (M(NaOH) = 40 г/моль).", "options": ["0,20 моль/л", "4,00 моль/л", "1,50 моль/л", "2,00 моль/л"], "correct": 3}, {"q": "Какая масса серной кислоты (H₂SO₄) потребуется лаборанту для приготовления 2000 мл раствора с молярной концентрацией 0,4 моль/л (M(H₂SO₄) = 98 г/моль)?", "options": ["78,40 г", "98,00 г", "94,08 г", "156,80 г"], "correct": 0}, {"q": "В каком объёме (в мл) 1,0 М раствора хлорида кальция (CaCl₂) содержится 166,5 г растворённого вещества (M(CaCl₂) = 111 г/моль)?", "options": ["2250 мл", "1875 мл", "1500 мл", "1200 мл"], "correct": 2}, {"q": "Вычислите молярную концентрацию 10%-ного раствора хлорида натрия (NaCl) плотностью 1,07 г/мл (M(NaCl) = 58,5 г/моль).", "options": ["1,37 моль/л", "0,91 моль/л", "1,46 моль/л", "1,83 моль/л"], "correct": 3}], "10": [{"q": "Для приготовления посолочного рассола в 188 г воды растворили 12 г поваренной соли (NaCl). Вычислите массовую долю соли в полученном растворе.", "options": ["6,0 %", "60,0 %", "0,6 %", "7,2 %"], "correct": 0}, {"q": "Какая масса сухой кальцинированной соды (Na₂CO₃) потребуется технологу для приготовления 1200 г раствора с массовой долей 12%?", "options": ["14 г", "115 г", "144 г", "288 г"], "correct": 2}, {"q": "Рассчитайте массу воды, необходимую для приготовления 600 г 10%-ного маринада.", "options": ["540 г", "5400 г", "270 г", "675 г"], "correct": 0}, {"q": "К 250 г 16%-ного раствора хлорида кальция добавили воду и получили 8%-ный раствор. Какую массу воды добавили?", "options": ["375 г", "250 г", "200 г", "300 г"], "correct": 1}, {"q": "Смешали 300 г 10%-ного и 200 г 25%-ного растворов соли. Чему равна массовая доля соли в полученном растворе?", "options": ["24,0 %", "16,0 %", "160,0 %", "32,0 %"], "correct": 1}, {"q": "В 1000 мл водного раствора содержится 0,75 моль хлорида натрия (NaCl). Определите молярную концентрацию раствора.", "options": ["0,94 моль/л", "0,90 моль/л", "7,50 моль/л", "0,75 моль/л"], "correct": 3}, {"q": "Навеску карбоната натрия (Na₂CO₃) массой 53,0 г растворили в воде и довели объём раствора до 1000 мл. Найдите молярную концентрацию раствора (M(Na₂CO₃) = 106 г/моль).", "options": ["5,00 моль/л", "0,60 моль/л", "0,50 моль/л", "0,62 моль/л"], "correct": 2}, {"q": "Какая масса серной кислоты (H₂SO₄) потребуется лаборанту для приготовления 1000 мл раствора с молярной концентрацией 1,5 моль/л (M(H₂SO₄) = 98 г/моль)?", "options": ["73,50 г", "147,00 г", "110,25 г", "176,40 г"], "correct": 1}, {"q": "В каком объёме (в мл) 2,0 М раствора хлорида кальция (CaCl₂) содержится 333,0 г растворённого вещества (M(CaCl₂) = 111 г/моль)?", "options": ["1200 мл", "3000 мл", "750 мл", "1500 мл"], "correct": 3}, {"q": "Вычислите молярную концентрацию 16%-ного раствора гидроксида натрия (NaOH) плотностью 1,18 г/мл (M(NaOH) = 40 г/моль).", "options": ["2,36 моль/л", "7,08 моль/л", "4,72 моль/л", "9,44 моль/л"], "correct": 2}], "11": [{"q": "Для приготовления посолочного рассола в 170 г воды растворили 30 г поваренной соли (NaCl). Вычислите массовую долю соли в полученном растворе.", "options": ["11,2 %", "22,5 %", "150,0 %", "15,0 %"], "correct": 3}, {"q": "Какая масса сухой кальцинированной соды (Na₂CO₃) потребуется технологу для приготовления 200 г раствора с массовой долей 10%?", "options": ["30 г", "20 г", "24 г", "25 г"], "correct": 1}, {"q": "Рассчитайте массу воды, необходимую для приготовления 2500 г 16%-ного маринада.", "options": ["1680 г", "2625 г", "2100 г", "2520 г"], "correct": 2}, {"q": "К 450 г 10%-ного раствора хлорида кальция добавили воду и получили 5%-ный раствор. Какую массу воды добавили?", "options": ["540 г", "45 г", "450 г", "675 г"], "correct": 2}, {"q": "Смешали 100 г 25%-ного и 400 г 5%-ного растворов соли. Чему равна массовая доля соли в полученном растворе?", "options": ["18,0 %", "4,5 %", "9,0 %", "6,8 %"], "correct": 2}, {"q": "В 2000 мл водного раствора содержится 1,2 моль нитрата калия (KNO₃). Определите молярную концентрацию раствора.", "options": ["0,48 моль/л", "0,60 моль/л", "0,90 моль/л", "0,75 моль/л"], "correct": 1}, {"q": "Навеску серной кислоты (H₂SO₄) массой 49,0 г растворили в воде и довели объём раствора до 1000 мл. Найдите молярную концентрацию раствора (M(H₂SO₄) = 98 г/моль).", "options": ["0,05 моль/л", "0,40 моль/л", "0,50 моль/л", "0,38 моль/л"], "correct": 2}, {"q": "Какая масса серной кислоты (H₂SO₄) потребуется лаборанту для приготовления 250 мл раствора с молярной концентрацией 1,5 моль/л (M(H₂SO₄) = 98 г/моль)?", "options": ["45,94 г", "36,75 г", "27,56 г", "44,10 г"], "correct": 1}, {"q": "В каком объёме (в мл) 0,5 М раствора гидроксида калия (KOH) содержится 5,6 г растворённого вещества (M(KOH) = 56 г/моль)?", "options": ["200 мл", "240 мл", "2000 мл", "250 мл"], "correct": 0}, {"q": "Вычислите молярную концентрацию 10%-ного раствора соляной кислоты (HCl) плотностью 1,05 г/мл (M(HCl) = 36,5 г/моль).", "options": ["5,75 моль/л", "2,30 моль/л", "2,16 моль/л", "2,88 моль/л"], "correct": 3}], "12": [{"q": "Для приготовления посолочного рассола в 144 г воды растворили 36 г поваренной соли (NaCl). Вычислите массовую долю соли в полученном растворе.", "options": ["40,0 %", "15,0 %", "20,0 %", "30,0 %"], "correct": 2}, {"q": "Какая масса сухой кальцинированной соды (Na₂CO₃) потребуется технологу для приготовления 1200 г раствора с массовой долей 5%?", "options": ["6 г", "60 г", "30 г", "90 г"], "correct": 1}, {"q": "Рассчитайте массу воды, необходимую для приготовления 1000 г 16%-ного маринада.", "options": ["84 г", "1008 г", "840 г", "1680 г"], "correct": 2}, {"q": "К 400 г 18%-ного раствора хлорида кальция добавили воду и получили 9%-ный раствор. Какую массу воды добавили?", "options": ["800 г", "200 г", "600 г", "400 г"], "correct": 3}, {"q": "Смешали 250 г 8%-ного и 250 г 16%-ного растворов соли. Чему равна массовая доля соли в полученном растворе?", "options": ["12,0 %", "9,0 %", "14,4 %", "1,2 %"], "correct": 0}, {"q": "В 200 мл водного раствора содержится 0,2 моль гидроксида калия (KOH). Определите молярную концентрацию раствора.", "options": ["0,10 моль/л", "1,25 моль/л", "1,00 моль/л", "0,75 моль/л"], "correct": 2}, {"q": "Навеску хлорида натрия (NaCl) массой 5,85 г растворили в воде и довели объём раствора до 200 мл. Найдите молярную концентрацию раствора (M(NaCl) = 58,5 г/моль).", "options": ["0,60 моль/л", "0,62 моль/л", "0,75 моль/л", "0,50 моль/л"], "correct": 3}, {"q": "Какая масса гидроксида калия (KOH) потребуется лаборанту для приготовления 250 мл раствора с молярной концентрацией 0,25 моль/л (M(KOH) = 56 г/моль)?", "options": ["5,25 г", "3,50 г", "2,80 г", "2,62 г"], "correct": 1}, {"q": "В каком объёме (в мл) 1,0 М раствора серной кислоты (H₂SO₄) содержится 39,2 г растворённого вещества (M(H₂SO₄) = 98 г/моль)?", "options": ["480 мл", "600 мл", "320 мл", "400 мл"], "correct": 3}, {"q": "Вычислите молярную концентрацию 8%-ного раствора гидроксида натрия (NaOH) плотностью 1,09 г/мл (M(NaOH) = 40 г/моль).", "options": ["2,18 моль/л", "3,27 моль/л", "0,22 моль/л", "4,36 моль/л"], "correct": 0}], "13": [{"q": "Для приготовления посолочного рассола в 160 г воды растворили 40 г поваренной соли (NaCl). Вычислите массовую долю соли в полученном растворе.", "options": ["10,0 %", "20,0 %", "30,0 %", "25,0 %"], "correct": 1}, {"q": "Какая масса сухой кальцинированной соды (Na₂CO₃) потребуется технологу для приготовления 2000 г раствора с массовой долей 12%?", "options": ["240 г", "2400 г", "360 г", "120 г"], "correct": 0}, {"q": "Рассчитайте массу воды, необходимую для приготовления 600 г 25%-ного маринада.", "options": ["360 г", "225 г", "450 г", "675 г"], "correct": 2}, {"q": "К 400 г 18%-ного раствора хлорида кальция добавили воду и получили 9%-ный раствор. Какую массу воды добавили?", "options": ["400 г", "500 г", "320 г", "200 г"], "correct": 0}, {"q": "Смешали 400 г 15%-ного и 100 г 30%-ного растворов соли. Чему равна массовая доля соли в полученном растворе?", "options": ["18,0 %", "1,8 %", "27,0 %", "21,6 %"], "correct": 0}, {"q": "В 200 мл водного раствора содержится 0,6 моль хлорида кальция (CaCl₂). Определите молярную концентрацию раствора.", "options": ["6,00 моль/л", "2,25 моль/л", "3,00 моль/л", "3,60 моль/л"], "correct": 2}, {"q": "Навеску гидроксида натрия (NaOH) массой 2,0 г растворили в воде и довели объём раствора до 500 мл. Найдите молярную концентрацию раствора (M(NaOH) = 40 г/моль).", "options": ["0,15 моль/л", "0,10 моль/л", "0,20 моль/л", "0,12 моль/л"], "correct": 1}, {"q": "Какая масса карбоната натрия (Na₂CO₃) потребуется лаборанту для приготовления 100 мл раствора с молярной концентрацией 0,5 моль/л (M(Na₂CO₃) = 106 г/моль)?", "options": ["6,36 г", "0,53 г", "5,30 г", "10,60 г"], "correct": 2}, {"q": "В каком объёме (в мл) 0,25 М раствора хлорида натрия (NaCl) содержится 7,31 г растворённого вещества (M(NaCl) = 58,5 г/моль)?", "options": ["5000 мл", "400 мл", "500 мл", "625 мл"], "correct": 2}, {"q": "Вычислите молярную концентрацию 10%-ного раствора соляной кислоты (HCl) плотностью 1,05 г/мл (M(HCl) = 36,5 г/моль).", "options": ["3,45 моль/л", "2,88 моль/л", "28,77 моль/л", "3,60 моль/л"], "correct": 1}], "14": [{"q": "Для приготовления посолочного рассола в 180 г воды растворили 20 г поваренной соли (NaCl). Вычислите массовую долю соли в полученном растворе.", "options": ["10,0 %", "7,5 %", "15,0 %", "20,0 %"], "correct": 0}, {"q": "Какая масса сухой кальцинированной соды (Na₂CO₃) потребуется технологу для приготовления 1500 г раствора с массовой долей 12%?", "options": ["18 г", "144 г", "270 г", "180 г"], "correct": 3}, {"q": "Рассчитайте массу воды, необходимую для приготовления 500 г 8%-ного маринада.", "options": ["552 г", "690 г", "460 г", "920 г"], "correct": 2}, {"q": "К 300 г 20%-ного раствора хлорида кальция добавили воду и получили 12%-ный раствор. Какую массу воды добавили?", "options": ["200 г", "240 г", "300 г", "2000 г"], "correct": 0}, {"q": "Смешали 400 г 15%-ного и 100 г 30%-ного растворов соли. Чему равна массовая доля соли в полученном растворе?", "options": ["9,0 %", "13,5 %", "36,0 %", "18,0 %"], "correct": 3}, {"q": "В 1000 мл водного раствора содержится 0,2 моль серной кислоты (H₂SO₄). Определите молярную концентрацию раствора.", "options": ["0,20 моль/л", "0,16 моль/л", "0,10 моль/л", "0,30 моль/л"], "correct": 0}, {"q": "Навеску карбоната натрия (Na₂CO₃) массой 106,0 г растворили в воде и довели объём раствора до 1000 мл. Найдите молярную концентрацию раствора (M(Na₂CO₃) = 106 г/моль).", "options": ["0,80 моль/л", "0,75 моль/л", "1,00 моль/л", "2,00 моль/л"], "correct": 2}, {"q": "Какая масса хлорида натрия (NaCl) потребуется лаборанту для приготовления 2000 мл раствора с молярной концентрацией 1,5 моль/л (M(NaCl) = 58,5 г/моль)?", "options": ["1755,00 г", "263,25 г", "175,50 г", "219,38 г"], "correct": 2}, {"q": "В каком объёме (в мл) 0,5 М раствора гидроксида натрия (NaOH) содержится 8,0 г растворённого вещества (M(NaOH) = 40 г/моль)?", "options": ["320 мл", "400 мл", "4000 мл", "40 мл"], "correct": 1}, {"q": "Вычислите молярную концентрацию 10%-ного раствора хлорида натрия (NaCl) плотностью 1,07 г/мл (M(NaCl) = 58,5 г/моль).", "options": ["0,91 моль/л", "3,66 моль/л", "1,83 моль/л", "2,74 моль/л"], "correct": 2}], "15": [{"q": "Для приготовления посолочного рассола в 225 г воды растворили 25 г поваренной соли (NaCl). Вычислите массовую долю соли в полученном растворе.", "options": ["5,0 %", "10,0 %", "8,0 %", "12,0 %"], "correct": 1}, {"q": "Какая масса сухой кальцинированной соды (Na₂CO₃) потребуется технологу для приготовления 300 г раствора с массовой долей 16%?", "options": ["96 г", "72 г", "48 г", "480 г"], "correct": 2}, {"q": "Рассчитайте массу воды, необходимую для приготовления 400 г 12%-ного маринада.", "options": ["264 г", "704 г", "282 г", "352 г"], "correct": 3}, {"q": "К 500 г 24%-ного раствора хлорида кальция добавили воду и получили 15%-ный раствор. Какую массу воды добавили?", "options": ["30 г", "360 г", "300 г", "150 г"], "correct": 2}, {"q": "Смешали 200 г 30%-ного и 300 г 10%-ного растворов соли. Чему равна массовая доля соли в полученном растворе?", "options": ["27,0 %", "22,5 %", "18,0 %", "9,0 %"], "correct": 2}, {"q": "В 250 мл водного раствора содержится 0,4 моль гидроксида калия (KOH). Определите молярную концентрацию раствора.", "options": ["0,80 моль/л", "1,60 моль/л", "2,40 моль/л", "1,92 моль/л"], "correct": 1}, {"q": "Навеску хлорида кальция (CaCl₂) массой 55,5 г растворили в воде и довели объём раствора до 2000 мл. Найдите молярную концентрацию раствора (M(CaCl₂) = 111 г/моль).", "options": ["0,38 моль/л", "0,12 моль/л", "0,25 моль/л", "0,31 моль/л"], "correct": 2}, {"q": "Какая масса хлорида натрия (NaCl) потребуется лаборанту для приготовления 1000 мл раствора с молярной концентрацией 1,5 моль/л (M(NaCl) = 58,5 г/моль)?", "options": ["87,75 г", "65,81 г", "109,69 г", "70,20 г"], "correct": 0}, {"q": "В каком объёме (в мл) 1,0 М раствора хлорида кальция (CaCl₂) содержится 44,4 г растворённого вещества (M(CaCl₂) = 111 г/моль)?", "options": ["500 мл", "800 мл", "480 мл", "400 мл"], "correct": 3}, {"q": "Вычислите молярную концентрацию 20%-ного раствора хлорида натрия (NaCl) плотностью 1,15 г/мл (M(NaCl) = 58,5 г/моль).", "options": ["2,95 моль/л", "1,97 моль/л", "3,93 моль/л", "5,90 моль/л"], "correct": 2}], "16": [{"q": "Для приготовления посолочного рассола в 176 г воды растворили 24 г поваренной соли (NaCl). Вычислите массовую долю соли в полученном растворе.", "options": ["1,2 %", "14,4 %", "15,0 %", "12,0 %"], "correct": 3}, {"q": "Какая масса сухой кальцинированной соды (Na₂CO₃) потребуется технологу для приготовления 400 г раствора с массовой долей 6%?", "options": ["12 г", "30 г", "2 г", "24 г"], "correct": 3}, {"q": "Рассчитайте массу воды, необходимую для приготовления 1200 г 25%-ного маринада.", "options": ["675 г", "720 г", "90 г", "900 г"], "correct": 3}, {"q": "К 300 г 15%-ного раствора хлорида кальция добавили воду и получили 5%-ный раствор. Какую массу воды добавили?", "options": ["450 г", "300 г", "1200 г", "600 г"], "correct": 3}, {"q": "Смешали 400 г 15%-ного и 100 г 30%-ного растворов соли. Чему равна массовая доля соли в полученном растворе?", "options": ["21,6 %", "22,5 %", "18,0 %", "13,5 %"], "correct": 2}, {"q": "В 500 мл водного раствора содержится 0,6 моль хлорида кальция (CaCl₂). Определите молярную концентрацию раствора.", "options": ["1,50 моль/л", "2,40 моль/л", "1,20 моль/л", "0,60 моль/л"], "correct": 2}, {"q": "Навеску карбоната натрия (Na₂CO₃) массой 106,0 г растворили в воде и довели объём раствора до 1000 мл. Найдите молярную концентрацию раствора (M(Na₂CO₃) = 106 г/моль).", "options": ["0,50 моль/л", "0,80 моль/л", "1,00 моль/л", "1,50 моль/л"], "correct": 2}, {"q": "Какая масса хлорида кальция (CaCl₂) потребуется лаборанту для приготовления 250 мл раствора с молярной концентрацией 0,5 моль/л (M(CaCl₂) = 111 г/моль)?", "options": ["13,88 г", "10,41 г", "27,75 г", "11,10 г"], "correct": 0}, {"q": "В каком объёме (в мл) 2,0 М раствора гидроксида калия (KOH) содержится 89,6 г растворённого вещества (M(KOH) = 56 г/моль)?", "options": ["1000 мл", "800 мл", "80 мл", "960 мл"], "correct": 1}, {"q": "Вычислите молярную концентрацию 20%-ного раствора серной кислоты (H₂SO₄) плотностью 1,14 г/мл (M(H₂SO₄) = 98 г/моль).", "options": ["2,79 моль/л", "4,65 моль/л", "23,27 моль/л", "2,33 моль/л"], "correct": 3}], "17": [{"q": "Для приготовления посолочного рассола в 255 г воды растворили 45 г поваренной соли (NaCl). Вычислите массовую долю соли в полученном растворе.", "options": ["18,8 %", "11,2 %", "7,5 %", "15,0 %"], "correct": 3}, {"q": "Какая масса сухой кальцинированной соды (Na₂CO₃) потребуется технологу для приготовления 1200 г раствора с массовой долей 12%?", "options": ["72 г", "216 г", "144 г", "115 г"], "correct": 2}, {"q": "Рассчитайте массу воды, необходимую для приготовления 1500 г 16%-ного маринада.", "options": ["630 г", "945 г", "1890 г", "1260 г"], "correct": 3}, {"q": "К 250 г 16%-ного раствора хлорида кальция добавили воду и получили 8%-ный раствор. Какую массу воды добавили?", "options": ["188 г", "300 г", "25 г", "250 г"], "correct": 3}, {"q": "Смешали 150 г 10%-ного и 350 г 20%-ного растворов соли. Чему равна массовая доля соли в полученном растворе?", "options": ["17,0 %", "25,5 %", "21,2 %", "13,6 %"], "correct": 0}, {"q": "В 200 мл водного раствора содержится 0,1 моль нитрата калия (KNO₃). Определите молярную концентрацию раствора.", "options": ["0,62 моль/л", "1,00 моль/л", "5,00 моль/л", "0,50 моль/л"], "correct": 3}, {"q": "Навеску хлорида кальция (CaCl₂) массой 11,1 г растворили в воде и довели объём раствора до 500 мл. Найдите молярную концентрацию раствора (M(CaCl₂) = 111 г/моль).", "options": ["0,02 моль/л", "0,30 моль/л", "0,20 моль/л", "0,25 моль/л"], "correct": 2}, {"q": "Какая масса хлорида натрия (NaCl) потребуется лаборанту для приготовления 500 мл раствора с молярной концентрацией 2,0 моль/л (M(NaCl) = 58,5 г/моль)?", "options": ["43,88 г", "58,50 г", "70,20 г", "87,75 г"], "correct": 1}, {"q": "В каком объёме (в мл) 2,0 М раствора хлорида кальция (CaCl₂) содержится 177,6 г растворённого вещества (M(CaCl₂) = 111 г/моль)?", "options": ["800 мл", "400 мл", "600 мл", "640 мл"], "correct": 0}, {"q": "Вычислите молярную концентрацию 8%-ного раствора гидроксида натрия (NaOH) плотностью 1,09 г/мл (M(NaOH) = 40 г/моль).", "options": ["0,22 моль/л", "3,27 моль/л", "4,36 моль/л", "2,18 моль/л"], "correct": 3}], "18": [{"q": "Для приготовления посолочного рассола в 172 г воды растворили 28 г поваренной соли (NaCl). Вычислите массовую долю соли в полученном растворе.", "options": ["7,0 %", "28,0 %", "11,2 %", "14,0 %"], "correct": 3}, {"q": "Какая масса сухой кальцинированной соды (Na₂CO₃) потребуется технологу для приготовления 500 г раствора с массовой долей 12%?", "options": ["6 г", "600 г", "90 г", "60 г"], "correct": 3}, {"q": "Рассчитайте массу воды, необходимую для приготовления 1200 г 15%-ного маринада.", "options": ["1224 г", "510 г", "1020 г", "1530 г"], "correct": 2}, {"q": "К 600 г 15%-ного раствора хлорида кальция добавили воду и получили 10%-ный раствор. Какую массу воды добавили?", "options": ["450 г", "150 г", "375 г", "300 г"], "correct": 3}, {"q": "Смешали 100 г 25%-ного и 400 г 5%-ного растворов соли. Чему равна массовая доля соли в полученном растворе?", "options": ["0,9 %", "13,5 %", "9,0 %", "11,2 %"], "correct": 2}, {"q": "В 250 мл водного раствора содержится 0,2 моль нитрата калия (KNO₃). Определите молярную концентрацию раствора.", "options": ["1,00 моль/л", "8,00 моль/л", "0,96 моль/л", "0,80 моль/л"], "correct": 3}, {"q": "Навеску хлорида кальция (CaCl₂) массой 5,55 г растворили в воде и довели объём раствора до 200 мл. Найдите молярную концентрацию раствора (M(CaCl₂) = 111 г/моль).", "options": ["0,38 моль/л", "0,31 моль/л", "0,25 моль/л", "0,03 моль/л"], "correct": 2}, {"q": "Какая масса серной кислоты (H₂SO₄) потребуется лаборанту для приготовления 100 мл раствора с молярной концентрацией 0,1 моль/л (M(H₂SO₄) = 98 г/моль)?", "options": ["0,78 г", "0,98 г", "9,80 г", "1,18 г"], "correct": 1}, {"q": "В каком объёме (в мл) 1,0 М раствора карбоната натрия (Na₂CO₃) содержится 21,2 г растворённого вещества (M(Na₂CO₃) = 106 г/моль)?", "options": ["200 мл", "400 мл", "300 мл", "240 мл"], "correct": 0}, {"q": "Вычислите молярную концентрацию 10%-ного раствора соляной кислоты (HCl) плотностью 1,05 г/мл (M(HCl) = 36,5 г/моль).", "options": ["28,77 моль/л", "2,88 моль/л", "2,16 моль/л", "3,60 моль/л"], "correct": 1}], "19": [{"q": "Для приготовления посолочного рассола в 225 г воды растворили 25 г поваренной соли (NaCl). Вычислите массовую долю соли в полученном растворе.", "options": ["12,5 %", "20,0 %", "10,0 %", "1,0 %"], "correct": 2}, {"q": "Какая масса сухой кальцинированной соды (Na₂CO₃) потребуется технологу для приготовления 1000 г раствора с массовой долей 25%?", "options": ["300 г", "188 г", "250 г", "312 г"], "correct": 2}, {"q": "Рассчитайте массу воды, необходимую для приготовления 600 г 16%-ного маринада.", "options": ["252 г", "504 г", "50 г", "605 г"], "correct": 1}, {"q": "К 200 г 30%-ного раствора хлорида кальция добавили воду и получили 10%-ный раствор. Какую массу воды добавили?", "options": ["300 г", "800 г", "4000 г", "400 г"], "correct": 3}, {"q": "Смешали 120 г 20%-ного и 180 г 5%-ного растворов соли. Чему равна массовая доля соли в полученном растворе?", "options": ["22,0 %", "16,5 %", "5,5 %", "11,0 %"], "correct": 3}, {"q": "В 250 мл водного раствора содержится 0,6 моль глюкозы (C₆H₁₂O₆). Определите молярную концентрацию раствора.", "options": ["2,88 моль/л", "2,40 моль/л", "24,00 моль/л", "1,80 моль/л"], "correct": 1}, {"q": "Навеску хлорида кальция (CaCl₂) массой 222,0 г растворили в воде и довели объём раствора до 2000 мл. Найдите молярную концентрацию раствора (M(CaCl₂) = 111 г/моль).", "options": ["1,00 моль/л", "1,25 моль/л", "10,00 моль/л", "1,50 моль/л"], "correct": 0}, {"q": "Какая масса гидроксида натрия (NaOH) потребуется лаборанту для приготовления 2000 мл раствора с молярной концентрацией 0,2 моль/л (M(NaOH) = 40 г/моль)?", "options": ["8,00 г", "16,00 г", "24,00 г", "20,00 г"], "correct": 1}, {"q": "В каком объёме (в мл) 2,0 М раствора карбоната натрия (Na₂CO₃) содержится 318,0 г растворённого вещества (M(Na₂CO₃) = 106 г/моль)?", "options": ["750 мл", "15000 мл", "1125 мл", "1500 мл"], "correct": 3}, {"q": "Вычислите молярную концентрацию 16%-ного раствора гидроксида натрия (NaOH) плотностью 1,18 г/мл (M(NaOH) = 40 г/моль).", "options": ["7,08 моль/л", "0,47 моль/л", "5,90 моль/л", "4,72 моль/л"], "correct": 3}], "20": [{"q": "Для приготовления посолочного рассола в 160 г воды растворили 40 г поваренной соли (NaCl). Вычислите массовую долю соли в полученном растворе.", "options": ["15,0 %", "10,0 %", "200,0 %", "20,0 %"], "correct": 3}, {"q": "Какая масса сухой кальцинированной соды (Na₂CO₃) потребуется технологу для приготовления 300 г раствора с массовой долей 6%?", "options": ["14 г", "18 г", "22 г", "27 г"], "correct": 1}, {"q": "Рассчитайте массу воды, необходимую для приготовления 600 г 8%-ного маринада.", "options": ["662 г", "55 г", "442 г", "552 г"], "correct": 3}, {"q": "К 300 г 20%-ного раствора хлорида кальция добавили воду и получили 12%-ный раствор. Какую массу воды добавили?", "options": ["200 г", "300 г", "150 г", "160 г"], "correct": 0}, {"q": "Смешали 150 г 20%-ного и 250 г 12%-ного растворов соли. Чему равна массовая доля соли в полученном растворе?", "options": ["18,8 %", "15,0 %", "22,5 %", "7,5 %"], "correct": 1}, {"q": "В 500 мл водного раствора содержится 0,2 моль глюкозы (C₆H₁₂O₆). Определите молярную концентрацию раствора.", "options": ["4,00 моль/л", "0,60 моль/л", "0,40 моль/л", "0,20 моль/л"], "correct": 2}, {"q": "Навеску карбоната натрия (Na₂CO₃) массой 106,0 г растворили в воде и довели объём раствора до 1000 мл. Найдите молярную концентрацию раствора (M(Na₂CO₃) = 106 г/моль).", "options": ["2,00 моль/л", "1,00 моль/л", "1,20 моль/л", "1,25 моль/л"], "correct": 1}, {"q": "Какая масса гидроксида натрия (NaOH) потребуется лаборанту для приготовления 2000 мл раствора с молярной концентрацией 0,2 моль/л (M(NaOH) = 40 г/моль)?", "options": ["24,00 г", "12,00 г", "16,00 г", "160,00 г"], "correct": 2}, {"q": "В каком объёме (в мл) 1,0 М раствора хлорида кальция (CaCl₂) содержится 22,2 г растворённого вещества (M(CaCl₂) = 111 г/моль)?", "options": ["100 мл", "160 мл", "20 мл", "200 мл"], "correct": 3}, {"q": "Вычислите молярную концентрацию 20%-ного раствора соляной кислоты (HCl) плотностью 1,1 г/мл (M(HCl) = 36,5 г/моль).", "options": ["7,53 моль/л", "0,60 моль/л", "12,05 моль/л", "6,03 моль/л"], "correct": 3}], "21": [{"q": "Для приготовления посолочного рассола в 176 г воды растворили 24 г поваренной соли (NaCl). Вычислите массовую долю соли в полученном растворе.", "options": ["12,0 %", "6,0 %", "14,4 %", "15,0 %"], "correct": 0}, {"q": "Какая масса сухой кальцинированной соды (Na₂CO₃) потребуется технологу для приготовления 400 г раствора с массовой долей 5%?", "options": ["10 г", "2 г", "20 г", "25 г"], "correct": 2}, {"q": "Рассчитайте массу воды, необходимую для приготовления 800 г 25%-ного маринада.", "options": ["60 г", "750 г", "900 г", "600 г"], "correct": 3}, {"q": "К 300 г 15%-ного раствора хлорида кальция добавили воду и получили 5%-ный раствор. Какую массу воды добавили?", "options": ["300 г", "6000 г", "60 г", "600 г"], "correct": 3}, {"q": "Смешали 150 г 10%-ного и 350 г 20%-ного растворов соли. Чему равна массовая доля соли в полученном растворе?", "options": ["17,0 %", "8,5 %", "1,7 %", "20,4 %"], "correct": 0}, {"q": "В 250 мл водного раствора содержится 0,2 моль карбоната натрия (Na₂CO₃). Определите молярную концентрацию раствора.", "options": ["0,08 моль/л", "0,80 моль/л", "0,60 моль/л", "0,64 моль/л"], "correct": 1}, {"q": "Навеску карбоната натрия (Na₂CO₃) массой 2,65 г растворили в воде и довели объём раствора до 250 мл. Найдите молярную концентрацию раствора (M(Na₂CO₃) = 106 г/моль).", "options": ["0,10 моль/л", "0,08 моль/л", "0,12 моль/л", "0,01 моль/л"], "correct": 0}, {"q": "Какая масса гидроксида калия (KOH) потребуется лаборанту для приготовления 1000 мл раствора с молярной концентрацией 0,25 моль/л (M(KOH) = 56 г/моль)?", "options": ["11,20 г", "7,00 г", "14,00 г", "28,00 г"], "correct": 2}, {"q": "В каком объёме (в мл) 1,0 М раствора гидроксида калия (KOH) содержится 22,4 г растворённого вещества (M(KOH) = 56 г/моль)?", "options": ["40 мл", "500 мл", "400 мл", "320 мл"], "correct": 2}, {"q": "Вычислите молярную концентрацию 20%-ного раствора соляной кислоты (HCl) плотностью 1,1 г/мл (M(HCl) = 36,5 г/моль).", "options": ["12,05 моль/л", "9,04 моль/л", "3,01 моль/л", "6,03 моль/л"], "correct": 3}], "22": [{"q": "Для приготовления посолочного рассола в 176 г воды растворили 24 г поваренной соли (NaCl). Вычислите массовую долю соли в полученном растворе.", "options": ["18,0 %", "12,0 %", "9,0 %", "1,2 %"], "correct": 1}, {"q": "Какая масса сухой кальцинированной соды (Na₂CO₃) потребуется технологу для приготовления 1500 г раствора с массовой долей 15%?", "options": ["169 г", "450 г", "338 г", "225 г"], "correct": 3}, {"q": "Рассчитайте массу воды, необходимую для приготовления 1500 г 10%-ного маринада.", "options": ["2700 г", "1012 г", "1350 г", "13500 г"], "correct": 2}, {"q": "К 150 г 20%-ного раствора хлорида кальция добавили воду и получили 5%-ный раствор. Какую массу воды добавили?", "options": ["540 г", "225 г", "338 г", "450 г"], "correct": 3}, {"q": "Смешали 250 г 8%-ного и 250 г 16%-ного растворов соли. Чему равна массовая доля соли в полученном растворе?", "options": ["12,0 %", "24,0 %", "18,0 %", "9,6 %"], "correct": 0}, {"q": "В 2000 мл водного раствора содержится 0,5 моль нитрата калия (KNO₃). Определите молярную концентрацию раствора.", "options": ["0,31 моль/л", "0,20 моль/л", "0,12 моль/л", "0,25 моль/л"], "correct": 3}, {"q": "Навеску серной кислоты (H₂SO₄) массой 49,0 г растворили в воде и довели объём раствора до 1000 мл. Найдите молярную концентрацию раствора (M(H₂SO₄) = 98 г/моль).", "options": ["0,50 моль/л", "0,60 моль/л", "0,40 моль/л", "0,05 моль/л"], "correct": 0}, {"q": "Какая масса карбоната натрия (Na₂CO₃) потребуется лаборанту для приготовления 250 мл раствора с молярной концентрацией 0,1 моль/л (M(Na₂CO₃) = 106 г/моль)?", "options": ["1,99 г", "2,65 г", "3,31 г", "1,33 г"], "correct": 1}, {"q": "В каком объёме (в мл) 0,25 М раствора серной кислоты (H₂SO₄) содержится 49,0 г растворённого вещества (M(H₂SO₄) = 98 г/моль)?", "options": ["3000 мл", "2400 мл", "2000 мл", "20000 мл"], "correct": 2}, {"q": "Вычислите молярную концентрацию 10%-ного раствора серной кислоты (H₂SO₄) плотностью 1,07 г/мл (M(H₂SO₄) = 98 г/моль).", "options": ["1,36 моль/л", "0,55 моль/л", "0,87 моль/л", "1,09 моль/л"], "correct": 3}], "23": [{"q": "Для приготовления посолочного рассола в 176 г воды растворили 24 г поваренной соли (NaCl). Вычислите массовую долю соли в полученном растворе.", "options": ["9,6 %", "14,4 %", "120,0 %", "12,0 %"], "correct": 3}, {"q": "Какая масса сухой кальцинированной соды (Na₂CO₃) потребуется технологу для приготовления 800 г раствора с массовой долей 20%?", "options": ["120 г", "200 г", "80 г", "160 г"], "correct": 3}, {"q": "Рассчитайте массу воды, необходимую для приготовления 300 г 12%-ного маринада.", "options": ["211 г", "26 г", "396 г", "264 г"], "correct": 3}, {"q": "К 500 г 24%-ного раствора хлорида кальция добавили воду и получили 15%-ный раствор. Какую массу воды добавили?", "options": ["450 г", "3000 г", "300 г", "240 г"], "correct": 2}, {"q": "Смешали 300 г 10%-ного и 200 г 25%-ного растворов соли. Чему равна массовая доля соли в полученном растворе?", "options": ["12,0 %", "16,0 %", "160,0 %", "19,2 %"], "correct": 1}, {"q": "В 1000 мл водного раствора содержится 1,2 моль хлорида кальция (CaCl₂). Определите молярную концентрацию раствора.", "options": ["1,80 моль/л", "0,12 моль/л", "1,20 моль/л", "2,40 моль/л"], "correct": 2}, {"q": "Навеску хлорида кальция (CaCl₂) массой 13,88 г растворили в воде и довели объём раствора до 500 мл. Найдите молярную концентрацию раствора (M(CaCl₂) = 111 г/моль).", "options": ["0,25 моль/л", "0,20 моль/л", "0,30 моль/л", "2,50 моль/л"], "correct": 0}, {"q": "Какая масса хлорида кальция (CaCl₂) потребуется лаборанту для приготовления 200 мл раствора с молярной концентрацией 0,25 моль/л (M(CaCl₂) = 111 г/моль)?", "options": ["4,44 г", "5,55 г", "55,50 г", "2,78 г"], "correct": 1}, {"q": "В каком объёме (в мл) 2,0 М раствора карбоната натрия (Na₂CO₃) содержится 318,0 г растворённого вещества (M(Na₂CO₃) = 106 г/моль)?", "options": ["15000 мл", "1125 мл", "150 мл", "1500 мл"], "correct": 3}, {"q": "Вычислите молярную концентрацию 20%-ного раствора соляной кислоты (HCl) плотностью 1,1 г/мл (M(HCl) = 36,5 г/моль).", "options": ["6,03 моль/л", "3,01 моль/л", "12,05 моль/л", "7,53 моль/л"], "correct": 0}], "24": [{"q": "Для приготовления посолочного рассола в 200 г воды растворили 50 г поваренной соли (NaCl). Вычислите массовую долю соли в полученном растворе.", "options": ["15,0 %", "40,0 %", "25,0 %", "20,0 %"], "correct": 3}, {"q": "Какая масса сухой кальцинированной соды (Na₂CO₃) потребуется технологу для приготовления 800 г раствора с массовой долей 8%?", "options": ["77 г", "96 г", "64 г", "6 г"], "correct": 2}, {"q": "Рассчитайте массу воды, необходимую для приготовления 300 г 20%-ного маринада.", "options": ["180 г", "300 г", "288 г", "240 г"], "correct": 3}, {"q": "К 500 г 24%-ного раствора хлорида кальция добавили воду и получили 15%-ный раствор. Какую массу воды добавили?", "options": ["225 г", "3000 г", "600 г", "300 г"], "correct": 3}, {"q": "Смешали 120 г 20%-ного и 180 г 5%-ного растворов соли. Чему равна массовая доля соли в полученном растворе?", "options": ["11,0 %", "16,5 %", "13,2 %", "1,1 %"], "correct": 0}, {"q": "В 2000 мл водного раствора содержится 0,2 моль гидроксида калия (KOH). Определите молярную концентрацию раствора.", "options": ["0,10 моль/л", "0,12 моль/л", "0,08 моль/л", "1,00 моль/л"], "correct": 0}, {"q": "Навеску хлорида натрия (NaCl) массой 58,5 г растворили в воде и довели объём раствора до 1000 мл. Найдите молярную концентрацию раствора (M(NaCl) = 58,5 г/моль).", "options": ["0,50 моль/л", "1,00 моль/л", "2,00 моль/л", "1,50 моль/л"], "correct": 1}, {"q": "Какая масса хлорида кальция (CaCl₂) потребуется лаборанту для приготовления 2000 мл раствора с молярной концентрацией 0,1 моль/л (M(CaCl₂) = 111 г/моль)?", "options": ["2,22 г", "27,75 г", "22,20 г", "11,10 г"], "correct": 2}, {"q": "В каком объёме (в мл) 1,0 М раствора гидроксида натрия (NaOH) содержится 20,0 г растворённого вещества (M(NaOH) = 40 г/моль)?", "options": ["500 мл", "5000 мл", "625 мл", "600 мл"], "correct": 0}, {"q": "Вычислите молярную концентрацию 10%-ного раствора гидроксида калия (KOH) плотностью 1,09 г/мл (M(KOH) = 56 г/моль).", "options": ["19,46 моль/л", "2,43 моль/л", "1,95 моль/л", "0,97 моль/л"], "correct": 2}], "25": [{"q": "Для приготовления посолочного рассола в 178 г воды растворили 22 г поваренной соли (NaCl). Вычислите массовую долю соли в полученном растворе.", "options": ["8,2 %", "11,0 %", "110,0 %", "8,8 %"], "correct": 1}, {"q": "Какая масса сухой кальцинированной соды (Na₂CO₃) потребуется технологу для приготовления 500 г раствора с массовой долей 5%?", "options": ["12 г", "38 г", "25 г", "30 г"], "correct": 2}, {"q": "Рассчитайте массу воды, необходимую для приготовления 600 г 5%-ного маринада.", "options": ["57 г", "1140 г", "570 г", "712 г"], "correct": 2}, {"q": "К 450 г 10%-ного раствора хлорида кальция добавили воду и получили 5%-ный раствор. Какую массу воды добавили?", "options": ["4500 г", "450 г", "540 г", "338 г"], "correct": 1}, {"q": "Смешали 100 г 25%-ного и 400 г 5%-ного растворов соли. Чему равна массовая доля соли в полученном растворе?", "options": ["0,9 %", "6,8 %", "18,0 %", "9,0 %"], "correct": 3}, {"q": "В 1000 мл водного раствора содержится 0,1 моль хлорида натрия (NaCl). Определите молярную концентрацию раствора.", "options": ["0,01 моль/л", "0,15 моль/л", "0,10 моль/л", "0,12 моль/л"], "correct": 2}, {"q": "Навеску карбоната натрия (Na₂CO₃) массой 26,5 г растворили в воде и довели объём раствора до 1000 мл. Найдите молярную концентрацию раствора (M(Na₂CO₃) = 106 г/моль).", "options": ["0,03 моль/л", "0,19 моль/л", "0,25 моль/л", "0,20 моль/л"], "correct": 2}, {"q": "Какая масса гидроксида калия (KOH) потребуется лаборанту для приготовления 100 мл раствора с молярной концентрацией 2,0 моль/л (M(KOH) = 56 г/моль)?", "options": ["14,00 г", "13,44 г", "16,80 г", "11,20 г"], "correct": 3}, {"q": "В каком объёме (в мл) 0,5 М раствора гидроксида калия (KOH) содержится 11,2 г растворённого вещества (M(KOH) = 56 г/моль)?", "options": ["480 мл", "600 мл", "400 мл", "800 мл"], "correct": 2}, {"q": "Вычислите молярную концентрацию 20%-ного раствора хлорида натрия (NaCl) плотностью 1,15 г/мл (M(NaCl) = 58,5 г/моль).", "options": ["39,32 моль/л", "4,91 моль/л", "3,93 моль/л", "1,97 моль/л"], "correct": 2}]};
+  const STORAGE_KEY = "chem_spo_solutions_test_30m_v1";
+  const TOTAL_TIME_SEC = 30 * 60;
+  const MAX_VIOLATIONS = 2;
+
+  let state = {
+    status: "idle",
+    name: "",
+    group: "",
+    variant: "",
+    startTime: null,
+    endTime: null,
+    timeLeft: TOTAL_TIME_SEC,
+    violations: 0,
+    violationLogs: [],
+    questions: [],
+    answers: {},
+    finishReason: "Завершено студентом"
+  };
+
+  let timerInterval = null;
+  let lastBlurTimestamp = 0;
+
+  // Built-in Calculator Logic
+  const calcWidget = document.getElementById("calcWidget");
+  const calcDisplay = document.getElementById("calcDisplay");
+  const calcHistory = document.getElementById("calcHistory");
+  let calcExpr = "";
+
+  function updateCalcUI() {
+    calcDisplay.textContent = calcExpr ? calcExpr.replace(/\./g, ",") : "0";
+  }
+
+  document.getElementById("toggleCalcBtn").addEventListener("click", () => {
+    calcWidget.classList.toggle("hidden");
+  });
+
+  document.getElementById("closeCalcBtn").addEventListener("click", () => {
+    calcWidget.classList.add("hidden");
+  });
+
+  document.querySelectorAll(".calc-key").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const val = btn.getAttribute("data-val");
+      const act = btn.getAttribute("data-act");
+
+      if (act === "clear") {
+        calcExpr = "";
+        calcHistory.textContent = "";
+        updateCalcUI();
+        return;
+      }
+
+      if (act === "back") {
+        calcExpr = calcExpr.slice(0, -1);
+        updateCalcUI();
+        return;
+      }
+
+      if (act === "eval") {
+        if (!calcExpr) return;
+        try {
+          if (!/^[0-9+\-*/.() ]+$/.test(calcExpr)) {
+            throw new Error("Invalid");
+          }
+          const res = Function('"use strict";return (' + calcExpr + ')')();
+          if (!isFinite(res) || isNaN(res)) {
+            calcDisplay.textContent = "Ошибка";
+            calcExpr = "";
+          } else {
+            const rounded = Math.round(res * 100000) / 100000;
+            calcHistory.textContent = calcExpr.replace(/\./g, ",") + " =";
+            calcExpr = String(rounded);
+            updateCalcUI();
+          }
+        } catch (e) {
+          calcDisplay.textContent = "Ошибка";
+          calcExpr = "";
+        }
+        return;
+      }
+
+      if (val) {
+        const ops = ["+", "-", "*", "/"];
+        const lastChar = calcExpr.slice(-1);
+        if (ops.includes(val) && ops.includes(lastChar)) {
+          calcExpr = calcExpr.slice(0, -1) + val;
+        } else {
+          calcExpr += val;
+        }
+        updateCalcUI();
+      }
+    });
+  });
+
+  // Populate variant dropdown 1..25
+  const variantSelect = document.getElementById("variantSelect");
+  for (let i = 1; i <= 25; i++) {
+    const opt = document.createElement("option");
+    opt.value = String(i);
+    opt.textContent = "Вариант № " + i;
+    variantSelect.appendChild(opt);
+  }
+
+  // Block right-click, copy, cut, paste, print, devtools shortcuts
+  document.addEventListener("contextmenu", e => e.preventDefault());
+  document.addEventListener("copy", e => e.preventDefault());
+  document.addEventListener("cut", e => e.preventDefault());
+  document.addEventListener("paste", e => e.preventDefault());
+  document.addEventListener("keydown", function(e) {
+    if (
+      e.key === "F12" ||
+      (e.ctrlKey && e.shiftKey && (e.key === "I" || e.key === "J" || e.key === "C")) ||
+      (e.ctrlKey && (e.key === "u" || e.key === "U" || e.key === "s" || e.key === "S" || e.key === "p" || e.key === "P" || e.key === "c" || e.key === "C"))
+    ) {
+      e.preventDefault();
+      if (state.status === "running") {
+        registerViolation("Попытка использования запрещённой комбинации клавиш (" + e.key + ")");
+      }
+    }
+  });
+
+  function loadSavedState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+      return JSON.parse(raw);
+    } catch (err) {
+      return null;
+    }
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (err) {}
+  }
+
+  function shuffleArray(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function formatTime(sec) {
+    const s = Math.max(0, sec);
+    const m = Math.floor(s / 60);
+    const rem = s % 60;
+    return String(m).padStart(2, "0") + ":" + String(rem).padStart(2, "0");
+  }
+
+  function nowTimeStr() {
+    const d = new Date();
+    return d.toLocaleTimeString("ru-RU");
+  }
+
+  function startTest() {
+    const nameVal = document.getElementById("studentName").value.trim();
+    const groupVal = document.getElementById("studentGroup").value.trim();
+    const varVal = variantSelect.value;
+
+    if (!nameVal || nameVal.length < 3) {
+      alert("Введите Фамилию и Имя полностью.");
+      return;
+    }
+    if (!groupVal) {
+      alert("Укажите номер учебной группы.");
+      return;
+    }
+    if (!varVal || !VARIANTS_DATA[varVal]) {
+      alert("Выберите номер варианта из списка (1–25).");
+      return;
+    }
+
+    const rawQs = VARIANTS_DATA[varVal];
+    const preparedQs = shuffleArray(rawQs).map((item, idx) => {
+      const correctText = item.options[item.correct];
+      const shuffledOpts = shuffleArray(item.options);
+      return {
+        id: idx,
+        q: item.q,
+        options: shuffledOpts,
+        correctText: correctText
+      };
+    });
+
+    state = {
+      status: "running",
+      name: nameVal,
+      group: groupVal,
+      variant: varVal,
+      startTime: Date.now(),
+      endTime: null,
+      timeLeft: TOTAL_TIME_SEC,
+      violations: 0,
+      violationLogs: [],
+      questions: preparedQs,
+      answers: {},
+      finishReason: "Завершено студентом"
+    };
+
+    saveState();
+    enterRunningUI();
+  }
+
+  function enterRunningUI() {
+    document.getElementById("startScreen").classList.add("hidden");
+    document.getElementById("lockedScreen").classList.add("hidden");
+    document.getElementById("resultScreen").classList.add("hidden");
+
+    document.getElementById("topBar").classList.remove("hidden");
+    document.getElementById("quizScreen").classList.remove("hidden");
+
+    document.getElementById("headerStudentInfo").textContent =
+      `${state.name} (${state.group}) • Вариант №${state.variant}`;
+
+    updateViolationBadge();
+    renderQuestions();
+    startTimer();
+  }
+
+  function renderQuestions() {
+    const container = document.getElementById("questionsContainer");
+    container.innerHTML = "";
+
+    state.questions.forEach((item, index) => {
+      const block = document.createElement("div");
+      block.className = "q-block";
+
+      const header = document.createElement("div");
+      header.className = "q-header";
+      header.textContent = `Задание ${index + 1} из ${state.questions.length}`;
+
+      const text = document.createElement("div");
+      text.className = "q-text";
+      text.textContent = item.q;
+
+      const optsList = document.createElement("div");
+      optsList.className = "options-list";
+
+      item.options.forEach((optText) => {
+        const label = document.createElement("label");
+        label.className = "option-item";
+        if (state.answers[index] === optText) {
+          label.classList.add("selected");
+        }
+
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = "q_" + index;
+        radio.value = optText;
+        radio.checked = (state.answers[index] === optText);
+
+        radio.addEventListener("change", () => {
+          state.answers[index] = optText;
+          saveState();
+          optsList.querySelectorAll(".option-item").forEach(el => el.classList.remove("selected"));
+          label.classList.add("selected");
+        });
+
+        const span = document.createElement("span");
+        span.textContent = optText;
+
+        label.appendChild(radio);
+        label.appendChild(span);
+        optsList.appendChild(label);
+      });
+
+      block.appendChild(header);
+      block.appendChild(text);
+      block.appendChild(optsList);
+      container.appendChild(block);
+    });
+  }
+
+  function startTimer() {
+    if (timerInterval) clearInterval(timerInterval);
+    updateTimerDisplay();
+
+    timerInterval = setInterval(() => {
+      if (state.status !== "running") {
+        clearInterval(timerInterval);
+        return;
+      }
+      const elapsedSec = Math.floor((Date.now() - state.startTime) / 1000);
+      state.timeLeft = TOTAL_TIME_SEC - elapsedSec;
+
+      if (state.timeLeft <= 0) {
+        state.timeLeft = 0;
+        updateTimerDisplay();
+        finishTest("Время вышло (автоматическое завершение)");
+        return;
+      }
+
+      updateTimerDisplay();
+      saveState();
+    }, 500);
+  }
+
+  function updateTimerDisplay() {
+    const el = document.getElementById("timerDisplay");
+    el.textContent = formatTime(state.timeLeft);
+    if (state.timeLeft <= 180) {
+      el.classList.add("critical");
+    } else {
+      el.classList.remove("critical");
+    }
+  }
+
+  function updateViolationBadge() {
+    const badge = document.getElementById("violationBadge");
+    badge.textContent = `Нарушения: ${state.violations} / ${MAX_VIOLATIONS}`;
+    if (state.violations > 0) {
+      badge.classList.add("warn");
+    }
+  }
+
+  function registerViolation(reason) {
+    if (state.status !== "running") return;
+
+    const now = Date.now();
+    if (now - lastBlurTimestamp < 800) return;
+    lastBlurTimestamp = now;
+
+    state.violations += 1;
+    state.violationLogs.push({
+      num: state.violations,
+      time: nowTimeStr(),
+      reason: reason
+    });
+    updateViolationBadge();
+    saveState();
+
+    if (state.violations >= MAX_VIOLATIONS) {
+      document.getElementById("warningModal").classList.remove("active");
+      finishTest("Анти-чит блокировка (повторное сворачивание / потеря фокуса)");
+    } else {
+      document.getElementById("warningText").textContent =
+        `Причина: ${reason}. Это 1-е предупреждение из ${MAX_VIOLATIONS}. При повторной попытке покинуть окно тест будет немедленно заблокирован!`;
+      document.getElementById("warningModal").classList.add("active");
+    }
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && state.status === "running") {
+      registerViolation("Переключение вкладки или сворачивание браузера");
+    }
+  });
+
+  window.addEventListener("blur", () => {
+    if (state.status === "running") {
+      registerViolation("Потеря фокуса окна тестирования");
+    }
+  });
+
+  document.getElementById("ackWarningBtn").addEventListener("click", () => {
+    document.getElementById("warningModal").classList.remove("active");
+  });
+
+  document.getElementById("submitBtn").addEventListener("click", () => {
+    const answeredCount = Object.keys(state.answers).length;
+    const total = state.questions.length;
+    if (answeredCount < total) {
+      const ok = confirm(`Вы ответили на ${answeredCount} из ${total} вопросов. Вы уверены, что хотите завершить тест?`);
+      if (!ok) return;
+    }
+    finishTest("Завершено студентом");
+  });
+
+  function finishTest(reason) {
+    if (state.status === "finished") return;
+    state.status = "finished";
+    state.endTime = Date.now();
+    state.finishReason = reason;
+    if (timerInterval) clearInterval(timerInterval);
+    saveState();
+    renderResults();
+  }
+
+  function renderResults() {
+    document.getElementById("startScreen").classList.add("hidden");
+    document.getElementById("quizScreen").classList.add("hidden");
+    document.getElementById("lockedScreen").classList.add("hidden");
+    document.getElementById("warningModal").classList.remove("active");
+    document.getElementById("topBar").classList.add("hidden");
+    calcWidget.classList.add("hidden");
+
+    document.getElementById("resultScreen").classList.remove("hidden");
+
+    let score = 0;
+    state.questions.forEach((q, idx) => {
+      if (state.answers[idx] === q.correctText) {
+        score += 1;
+      }
+    });
+
+    const total = state.questions.length;
+    const pct = Math.round((score / total) * 100);
+
+    let grade = 2;
+    let gradeText = "2 (Неудовлетворительно)";
+    let gradeClass = "grade-2";
+
+    if (pct >= 85) {
+      grade = 5;
+      gradeText = "5 (Отлично)";
+      gradeClass = "grade-5";
+    } else if (pct >= 70) {
+      grade = 4;
+      gradeText = "4 (Хорошо)";
+      gradeClass = "grade-4";
+    } else if (pct >= 50) {
+      grade = 3;
+      gradeText = "3 (Удовлетворительно)";
+      gradeClass = "grade-3";
+    }
+
+    const banner = document.getElementById("gradeBanner");
+    banner.textContent = `Итоговая оценка: ${gradeText}`;
+    banner.className = "grade-banner " + gradeClass;
+
+    const spentSec = Math.min(TOTAL_TIME_SEC, Math.max(1, Math.floor((state.endTime - state.startTime) / 1000)));
+    const endDate = new Date(state.endTime);
+
+    document.getElementById("resultTimestamp").textContent =
+      `Дата и время завершения: ${endDate.toLocaleDateString("ru-RU")} ${endDate.toLocaleTimeString("ru-RU")}`;
+    document.getElementById("resName").textContent = state.name;
+    document.getElementById("resGroupVar").textContent = `${state.group} / Вариант №${state.variant}`;
+    document.getElementById("resScore").textContent = `${score} из ${total} (${pct}%)`;
+    document.getElementById("resTime").textContent = formatTime(spentSec);
+    document.getElementById("resStatus").textContent = state.finishReason;
+    document.getElementById("resViolations").textContent = `${state.violations} из ${MAX_VIOLATIONS}`;
+
+    if (state.violationLogs && state.violationLogs.length > 0) {
+      document.getElementById("violationLogSection").classList.remove("hidden");
+      const tbody = document.getElementById("violationLogBody");
+      tbody.innerHTML = "";
+      state.violationLogs.forEach(log => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td>${log.num}</td><td>${log.time}</td><td>${log.reason}</td>`;
+        tbody.appendChild(tr);
+      });
+    }
+  }
+
+  document.getElementById("startBtn").addEventListener("click", startTest);
+
+  const saved = loadSavedState();
+  if (saved) {
+    state = saved;
+    if (state.status === "running") {
+      registerViolation("Перезагрузка страницы во время теста");
+      if (state.status === "running") {
+        enterRunningUI();
+      }
+    } else if (state.status === "finished") {
+      renderResults();
+    }
+  }
+})();
+</script>
+</body>
+</html>
